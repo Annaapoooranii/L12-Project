@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Add Assignment</title>
+</head>
+<body>
+    <%- include ('partials/navbar.ejs') %>
+    
+    <div class="container mt-4">
+        <h2>📝 Add New Assignment</h2>
+        
+        <form action="/Assignments" method="POST">
+            <!-- Assignment Name -->
+            <div class="mb-3">
+                <label for="name" class="form-label">Assignment Name:</label>
+                <input type="text" class="form-control" id="name" placeholder="e.g., CA1 Submission" name="name" required>
+            </div>
+            
+            <!-- Course Code (NEW - with default value so never blank!) -->
+            <div class="mb-3">
+                <label for="course" class="form-label">Course Code:</label>
+                <select class="form-select" id="course" name="course" required>
+                    <option value="" disabled selected>-- Select your course --</option>
+                    <option value="C110">C110 - Programming Fundamentals</option>
+                    <option value="C237">C237 - Software Application Development</option>
+                    <option value="C240">C240 - AI Essentials and Innovation</option>
+                    <option value="B323">B323 - Digital Business Strategies</option>
+                    <option value="C257">C257 - Fundamentals of Design</option>
+                    <option value="C245">C245 - Data Analysis with GenAI</option>
+                    <option value="Other">Other (please specify)</option>
+                </select>
+                <small class="text-muted">Select the course this assignment is for</small>
+            </div>
+            
+            <!-- Or use simple text input (easier): -->
+            <!--
+            <div class="mb-3">
+                <label for="course" class="form-label">Course Code:</label>
+                <input type="text" class="form-control" id="course" placeholder="e.g., C237, MATH101, CS50" name="course" value="C237" required>
+                <small class="text-muted">Enter your course code (e.g., C237)</small>
+            </div>
+            -->
+            
+            <!-- Due Date -->
+            <div class="mb-3">
+                <label for="dueDate" class="form-label">Due Date:</label>
+                <input type="date" class="form-control" id="dueDate" name="dueDate" required>
+            </div>
+            
+            <!-- Hours Needed -->
+            <div class="mb-3">
+                <label for="hours" class="form-label">Hours Needed:</label>
+                <input type="number" class="form-control" id="hours" placeholder="e.g., 3" name="hours" min="0" value="2">
+            </div>
+            
+            <!-- Priority -->
+            <div class="mb-3">
+                <label for="priority" class="form-label">Priority:</label>
+                <select class="form-select" id="priority" name="priority">
+                    <option value="Low">🟢 Low</option>
+                    <option value="Medium" selected>🟡 Medium</option>
+                    <option value="High">🔴 High</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">✅ Add Assignment</button>
+            <a href="/" class="btn btn-secondary">❌ Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
